@@ -1,0 +1,190 @@
+@use './variaveis' as *
+
+// ===== Planos Section =====
+@use "./stylePlanos"
+
+  
+*
+  box-sizing: border-box
+  margin: 0
+  padding: 0
+
+body
+  font-family: $fonte-base
+  background: linear-gradient(180deg, $bg, #fff)
+  color: $preto
+  -webkit-font-smoothing: antialiased
+  -moz-osx-font-smoothing: grayscale
+
+.container
+  max-width: $max-width
+  margin: 0 auto
+  padding: 24px
+
+// ===== Header =====
+header
+  position: sticky
+  top: 0
+  z-index: 50
+  backdrop-filter: blur(6px)
+  background: rgba(255, 255, 255, 0.8)
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05)
+  .nav-inner
+    display: flex
+    align-items: center
+    justify-content: space-between
+    padding: 14px 24px
+    .brand
+      display: flex
+      align-items: center
+      gap: 10px
+      .logo
+        width: 44px
+        height: 44px
+        border-radius: 10px
+        background: $vermelho
+        color: $branco
+        font-weight: 700
+        font-size: 18px
+        display: flex
+        align-items: center
+        justify-content: center
+    h1
+      font-size: 18px
+      color: $preto
+    .subtitle
+        font-size: 14px
+        color: $cinza
+  nav
+    display: flex
+    gap: 18px
+    a
+      text-decoration: none
+      color: $preto
+      font-weight: 500
+      &:hover
+        color: $vermelho
+
+.cta
+  background: $vermelho
+  color: $branco
+  padding: 10px 16px
+  border-radius: 10px
+  border: 1px solid rgba(200, 0, 0, 0.1)
+  cursor: pointer
+  font-weight: 600
+  margin-left: 10px
+  display: flex
+  align-items: center
+  gap: 5px
+  &:hover
+    background: transparent
+    border: 1px solid rgba(200, 0, 0, 0.1)
+    color: $vermelho
+
+// ===== Section Alta =====
+.hero
+  display: flex
+  align-items: center
+  gap: 32px
+  padding: 48px 0
+  .left
+    flex: 1
+    .eyebrow
+      display: inline-block
+      background: $fundo-desbotado
+      color: $vermelho
+      padding: 6px 12px
+      border-radius: 999px
+      font-weight: 600
+      margin-bottom: 14px
+    h2
+      font-size: 34px
+      margin-bottom: 14px
+    p
+      color: $cinza
+      margin-bottom: 22px
+  .right
+    flex: 1
+    img
+      width: 100%
+      border-radius: 18px
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08)
+
+.grid
+  display: grid
+  grid-template-columns: repeat(3, 1fr)
+  gap: 18px
+  margin-top: 36px
+  .card
+    background: $card
+    border-radius: 12px
+    padding: 18px
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03)
+    a
+      text-decoration: none
+      color: $preto
+    h3
+      margin-bottom: 8px
+    p
+      color: $cinza
+      font-size: 14px   
+
+// ===== Carrossel =====  
+
+.carrossel-container
+  background-color: $fundo-desbotado
+  height: 190px
+  padding-top: 15px
+  text-align: justify
+  font-family: $fonte-base
+  margin-top: 3.5rem
+  h2
+    font-size: 1rem
+    margin-bottom: 2rem
+    margin-left: 1rem
+    color: $vermelho
+    font-weight: 600
+
+.carrossel
+  overflow: hidden
+  position: relative
+  width: 100%
+  display: flex
+  justify-content: center
+
+.carrossel-track
+  display: flex
+  flex-wrap: nowrap
+  animation: scroll 30s linear infinite
+  &:hover
+    animation-play-state: paused
+
+.carrossel-item
+  width: 250px
+  height: 100px
+  display: flex
+  justify-content: center
+  align-items: center
+  margin: 0 1rem
+
+  img
+    max-height: 90px
+    filter: $cor-padrao-logo
+    opacity: 0.9
+    transition: opacity 0.3s ease
+
+@keyframes scroll
+  0%
+    transform: translateX(0%)
+  100%
+    transform: translateX(-50%)
+
+
+// ===== Footer =====
+footer
+  border-top: 1px solid rgba(0, 0, 0, 0.05)
+  margin-top: 48px
+  padding: 28px 0
+  color: $cinza
+  text-align: center
